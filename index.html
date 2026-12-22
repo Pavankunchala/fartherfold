@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fartherfold — AI Research</title><meta name="description" content="Fartherfold studies how AI can learn to run better experiments. Explore our research on choosing which training runs to continue.">
+<title>Fartherfold — Coding agent audits & AI research</title><meta name="description" content="Fartherfold audits coding-agent patches that passed evaluation. Explore a regression replay and scope a pilot for your team.">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWVmMmZhIiBzdHJva2Utd2lkdGg9IjIuNiI+PHBhdGggZD0iTTIgMTMgMjMgM2wxNCA2LTIxIDEwek0yIDIxbDE0IDYgMjEtMTBNMiAyOWwxNCA2IDEyLTYiLz48L2c+PC9zdmc+Cg=="><style>*{box-sizing:border-box}html{scroll-behavior:smooth;background:#080b10;color:#f2f3f2;font:16px 'Helvetica Neue',Arial,sans-serif}body{width:88%;max-width:1540px;margin:auto}header,footer,.brand,nav,.outline,.button,.legend,.legend div,.label{display:flex;align-items:center}header,footer,.legend{justify-content:space-between}header{height:94px;border-bottom:1px solid #ffffff20}a{color:inherit;text-decoration:none;transition:.25s}a:hover,summary:hover{color:#adc8ff}.brand{font-size:26px;letter-spacing:-1.25px;gap:10px;font-weight:500}.brand img{width:37px}nav{gap:40px;margin-left:auto;margin-right:44px}nav,.outline,footer,.button{font-size:15px}.outline,.button{gap:22px;padding:12px 21px;border-radius:40px;border:1px solid #ffffff60}.button{width:fit-content;color:#090e14;background:#f0f3f9;padding:14px 23px;gap:34px;margin-top:36px;font-weight:500}.button span,.outline span{font-size:19px}.button:hover,.outline:hover{background:#bcd4ff;color:#070c14}
 .hero{min-height:clamp(660px,calc(100svh - 94px),1000px);position:relative;display:flex;align-items:center;padding:60px 0 100px}.intro{position:relative;z-index:1}figure{position:absolute;width:58%;height:94%;right:-5.5%;top:1%;margin:0;pointer-events:none}canvas{display:block;width:100%;height:100%}.label,.legend{font:11px/1.5 'SFMono-Regular',Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#aec6e6}.label i{display:block;width:6px;height:6px;background:#bcd5ff;border-radius:50%;margin-right:14px;box-shadow:0 0 12px #89b5ff}
 h1,h2{font-weight:400;letter-spacing:-.068em;line-height:1.01;font-size:clamp(64px,6.05vw,108px);margin:35px 0 25px}em{font-family:'Times New Roman',serif;letter-spacing:-.055em;color:#c4d8f4;font-weight:400}p{font-size:clamp(18px,1.45vw,24px);max-width:650px;line-height:1.5;color:#b6bdc8;letter-spacing:-.02em}.intro p{max-width:min(38vw,490px)}.legend{position:absolute;bottom:28px;left:0;width:100%;color:#9aa5b6}button{color:#e3eaff;border:1px solid #ffffff40;background:none;border-radius:50%;width:34px;height:34px;margin-left:22px;cursor:pointer}button:hover{border-color:white}
@@ -105,24 +105,117 @@ main .chapter-head h2{margin:0!important}
 .story-grid svg{font-size:17px}
 #decision p{min-height:5em}
 }
+
+main>#research{border-top:1px solid #bccde433}
+.inquiry{max-width:690px;margin-top:54px}
+.inquiry p{font-size:17px}
+.pilot-actions{display:flex;align-items:center;flex-wrap:wrap;gap:20px 28px;padding:10px 0 24px;border-bottom:1px solid #ffffff2a}
+.pilot-actions .button{margin:0}
+#copy-inquiry{width:auto;height:auto;margin:0 0 24px}
+@media(max-width:950px){
+.chapters{gap:16px}
+.chapters a{font-size:13px}
+}
+@media(max-width:420px){
+.intro .label{letter-spacing:.04em;font-size:9px}
+}
 </style>
 </head>
 <body><header id="top"><a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWVmMmZhIiBzdHJva2Utd2lkdGg9IjIuNiI+PHBhdGggZD0iTTIgMTMgMjMgM2wxNCA2LTIxIDEwek0yIDIxbDE0IDYgMjEtMTBNMiAyOWwxNCA2IDEyLTYiLz48L2c+PC9zdmc+Cg==" alt="">Fartherfold</a>
-<nav><a href="#research">Research</a><a href="#experiment">Experiment</a></nav><a class="outline" href="#labs">For labs <span>↗</span></a></header>
+<nav><a href="#audit">Patch replay</a><a href="#research">Research</a></nav><a class="outline" href="#labs">Pilot inquiry <span>↓</span></a></header>
 <main><section class="hero">
-<div class="intro"><div class="label"><i></i> Independent AI research</div>
-<h1>Machines that<br>learn to <em>discover.</em></h1>
-<p>We study how AI can learn from each experiment to choose a better one next time.</p>
-<a class="button" href="#experiment">Try the experiment <span>↓</span></a></div>
+<div class="intro"><div class="label"><i></i> Fartherfold research &nbsp; / &nbsp; Coding agents</div>
+<h1>Tests passed.<br>Did the fix <em>hold?</em></h1>
+<p>We audit code your evaluator accepted. For each confirmed regression, you get a failing test, a working fix to compare against and a way to reproduce the difference.</p>
+<a class="button" href="#audit">Replay a patch <span>↓</span></a></div>
 <figure><canvas id="hero-art" aria-label="A trefoil knot traced by luminous threads"></canvas></figure>
-<div class="legend"><a href="#research">↓ &nbsp; Explore</a><div>Fig. 01 &nbsp; / &nbsp; Trefoil knot <button id="motion" aria-label="Pause animation">Ⅱ</button></div></div>
+<div class="legend"><a href="#research">↓ &nbsp; Research</a><div>Fig. 01 &nbsp; / &nbsp; Trefoil knot <button id="motion" aria-label="Pause animation">Ⅱ</button></div></div>
 </section>
-<nav class="chapters" aria-label="Sections"><a href="#top" aria-label="Back to top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWVmMmZhIiBzdHJva2Utd2lkdGg9IjIuNiI+PHBhdGggZD0iTTIgMTMgMjMgM2wxNCA2LTIxIDEwek0yIDIxbDE0IDYgMjEtMTBNMiAyOWwxNCA2IDEyLTYiLz48L2c+PC9zdmc+Cg==" alt=""></a><a href="#research">Research</a><a href="#note">Field note</a><a href="#experiment">Experiment</a><a href="#protocol">Study design</a><a href="#labs">For labs</a><select aria-label="Jump to section"><option value="#research">01  /  Research</option><option value="#note">02  /  Field note</option><option value="#experiment">03  /  Experiment</option><option value="#protocol">04  /  Study design</option><option value="#labs">05  /  For labs</option></select><button class="motion-switch" aria-label="Pause animations">Ⅱ</button></nav>
+<nav class="chapters" aria-label="Sections"><a href="#top" aria-label="Back to top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWVmMmZhIiBzdHJva2Utd2lkdGg9IjIuNiI+PHBhdGggZD0iTTIgMTMgMjMgM2wxNCA2LTIxIDEwek0yIDIxbDE0IDYgMjEtMTBNMiAyOWwxNCA2IDEyLTYiLz48L2c+PC9zdmc+Cg==" alt=""></a><a href="#audit">Patch replay</a><a href="#labs">Pilot inquiry</a><a href="#research">Research</a><a href="#note">Field note</a><a href="#experiment">Experiment</a><a href="#protocol">Study design</a><select aria-label="Jump to section"><option value="#audit">Patch replay</option><option value="#labs">Pilot inquiry</option><option value="#research">01  /  Research</option><option value="#note">02  /  Field note</option><option value="#experiment">03  /  Experiment</option><option value="#protocol">04  /  Study design</option></select><button class="motion-switch" aria-label="Pause animations">Ⅱ</button></nav>
+<section id="audit" aria-labelledby="auditTitle">
+<style>
+#audit{scroll-margin-top:64px;padding:clamp(58px,7vw,105px) 0}
+#audit .ax-grid{display:grid;grid-template-columns: .85fr 1.15fr;gap:6%;align-items:center}
+#audit h2{font-size:clamp(46px,5vw,86px);margin:24px 0}
+#audit p{font-size:clamp(16px,1.3vw,21px);line-height:1.5;color:#b2bdce;max-width:45ch}
+#audit small,.ax-caption{font:12px/1.5 monospace;letter-spacing:.08em;color:#a8caff;text-transform:uppercase}
+#audit button{scroll-margin-top:80px;margin:0;width:auto;height:auto;font:inherit;border-radius:32px;padding:10px 16px}
+#audit button[aria-pressed=true]{background:#dbe8ff;color:#081021}
+.ax-board{border:1px solid #ffffff30;border-radius:18px;background:radial-gradient(ellipse at 52% 50%,#15233988,transparent 75%);padding:clamp(15px,2vw,32px)}
+.ax-choices{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.ax-board svg{display:block;width:100%;height:auto;margin:14px auto}
+.ax-board text{fill:#dae6fb;font:17px Arial}
+.ax-board .ax-flow{stroke:#a3c7ff;stroke-width:2;fill:none;stroke-dasharray:7 11;animation:axmove 1.2s linear infinite}
+.ax-board .ax-new{animation:axshow .6s ease-out}
+@keyframes axmove{to{stroke-dashoffset:-36}}
+@keyframes axshow{from{opacity:.55;transform:translateX(-10px)}}
+.still #audit *{animation:none}
+@media(prefers-reduced-motion:reduce){#audit *{animation:none!important}}
+#audit .ax-result{border-top:1px solid #ffffff28;padding-top:18px;display:grid;gap:7px;font-size:16px;line-height:1.35;min-height:105px;color:#c4ccdc}
+.ax-result strong{font-weight:500;font-size:21px}
+#audit details{font-size:15px;line-height:1.6;color:#adb9cf;margin-top:26px;overflow-wrap:anywhere}
+#audit details a{text-decoration:underline}
+#audit summary{cursor:pointer;color:#d6e5ff}
+@media(max-width:850px){#audit .ax-grid{display:block}.ax-board{margin-top:26px}#audit button{font-size:13px;padding:9px 11px}}
+</style>
+<div class="ax-grid"><div>
+<small>Case 01 &nbsp; / &nbsp; Django · recorded replay</small>
+<h2 id="auditTitle">One test changed the verdict.</h2>
+<p>Two patches fixed the reported query bug. Both passed 136 tests, with two skipped. A separate test asked a simple question. Which memberships should the query return?</p>
+<p>Jim’s membership is valid. George’s country doesn’t match his membership record. Only Jim should appear.</p>
+<button type="button" id="axNext">Reveal the extra test →</button>
+</div>
+<div class="ax-board">
+<div class="ax-choices" role="group" aria-label="Compare recorded results">
+<button type="button" aria-pressed="true">Original suite</button><button type="button" aria-pressed="false">Agent patch</button><button type="button" aria-pressed="false">Developer fix</button>
+</div>
+<svg viewBox="0 0 510 233" aria-hidden="true"></svg>
+<div class="ax-result" aria-live="polite"></div>
+</div></div>
+<details><summary>Inspect the evidence and limitations</summary>
+<p style="max-width:82ch">We replayed a <a href="https://github.com/SWE-bench/SWE-bench/issues/280">previously reported regression</a> on Django issue 12663 using Python 3.10 and SQLite. We ran the patched expressions test module and one existing <a href="https://github.com/django/django/blob/fa5e7e46d875d4143510944f19d79df7b1739bab/tests/foreign_object/tests.py#L118-L134">membership test</a>. The original code failed the reported bug test but passed the membership test. The OpenHands patch returned IDs [2, 3] instead of [2]. The <a href="https://github.com/django/django/pull/12663">developer fix</a> passed both checks. This is a local reproduction of one known case. It measures neither autonomous discovery nor typical error rates.</p>
+</details>
+<script>
+(()=>{
+const root=document.getElementById('audit'),svg=root.querySelector('svg'),tabs=[...root.querySelectorAll('.ax-choices button')],next=root.querySelector('#axNext')
+let i=0
+function show(n){
+ i=n
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)))
+ next.textContent=['Reveal the extra test →','Compare developer fix →','Replay original suite ↺'][n]
+ const extra=n===1, col=extra?'#ffb99c':'#90e7ca'
+ const label=(x,y,t,c)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" style="fill:'+c+'">'+t+'</text>'
+ let art=label(88,30,n?'Membership':'Patch','#99acc9')+label(407,30,n?'Query result':'Expressions tests','#99acc9')
+ ;[88,177].forEach((y,j)=>{
+ let c=j?col:'#90e7ca'
+ let left=n?['Jim','George'][j]:['Agent','Developer'][j]
+ let right=n?['Jim returned',extra?'George returned':'George excluded'][j]:'136 passed'
+ art+='<path class="ax-flow" d="M162 '+y+' C220 '+y+' 265 '+(y+(j?48:-48))+' 317 '+y+'"/><rect x="14" y="'+(y-26)+'" width="148" height="52" rx="26" fill="#101a29" stroke="#6483aa"/>'+label(88,y+6,left,'#e2eeff')+'<g class="ax-new"><rect x="317" y="'+(y-26)+'" width="180" height="52" rx="12" fill="#0c131d" stroke="'+c+'"/>'+label(407,y+6,right,c)+'</g>'
+ })
+ svg.innerHTML=art
+ root.querySelector('.ax-result').innerHTML='<strong style="color:'+col+'">'+['Both patches passed','Regression · one extra record','Correct · only Jim returned'][n]+'</strong>'+['The selected suite never checked the membership query.','The agent fixed the reported bug but included an invalid membership.','The developer fix preserved the existing membership rule.'][n]
+}
+tabs.forEach((b,j)=>b.onclick=()=>show(j));next.onclick=()=>{show((i+1)%3);if(innerWidth<=850)next.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})};show(0)
+})()
+</script>
+</section>
+<!-- /replay -->
+<section class="block" id="labs"><div class="label">For labs &nbsp; / &nbsp; Pilot inquiry</div>
+<div><h2>What did your<br>tests <em>miss?</em></h2>
+<p>Start with one repository and a sample of patches your coding agent passed. We compare each suspected regression against a known working fix in the same environment.</p>
+<details open><summary>What you get</summary><p>A report of confirmed regressions, inconclusive cases and checks that rejected valid fixes. Each confirmed case includes the test, both execution logs and replay instructions. You decide which checks to add to the reward signal.</p></details>
+<details><summary>How we judge the audit</summary><p>Reserve a fresh set of patches. Compare the audit against running more of your existing suite for the same budget. Have engineers review flagged and unflagged examples without seeing which method selected them. Count missed bugs, valid fixes rejected and cost per patch.</p></details>
+<div class="inquiry"><small>Contact Fartherfold &nbsp; / &nbsp; Public GitHub issue</small>
+<p>GitHub inquiries are public and require sign-in. Share only your interest in a pilot. Leave out code, logs, contact details and confidential information.</p>
+<div class="pilot-actions"><a href="https://github.com/Pavankunchala/fartherfold/issues/new?title=Patch%20audit%20pilot&amp;body=I%27m%20interested%20in%20a%20coding-agent%20patch%20audit.%20Can%20we%20arrange%20a%20private%20conversation%20about%20scope%20and%20pricing%3F" class="button">Open GitHub draft <span>↗</span></a>
+<a href="data:text/plain;base64,RkFSVEhFUkZPTEQgICAvICAgQ29kaW5nLWFnZW50IHBhdGNoIGF1ZGl0ClByb3Bvc2VkIHBpbG90CgpDYW4geW91ciBldmFsdWF0b3Igc3BvdCBhIHJlZ3Jlc3Npb24gaW4gYSBmaXggaXQgYWxyZWFkeSBhY2NlcHRlZD8KClNjb3BlCkNob29zZSBvbmUgcmVwb3NpdG9yeSwgYSBzYW1wbGUgb2YgYWNjZXB0ZWQgYWdlbnQgcGF0Y2hlcyBhbmQga25vd24gd29ya2luZwpmaXhlcy4gQWdyZWUgb24gYSBidWRnZXQsIHJldmlldyBjcml0ZXJpYSBhbmQgYSBwcml2YXRlIGV4ZWN1dGlvbiBlbnZpcm9ubWVudApiZWZvcmUgc2hhcmluZyBhbnkgYXJ0aWZhY3RzLiBSZXNlcnZlIGEgZnJlc2ggc2V0IGZvciB0aGUgY29tcGFyaXNvbi4KCkV2aWRlbmNlClJ1biB0aGUgb3JpZ2luYWwgZXZhbHVhdGlvbiwgdGhlbiBjaGVjayBlYWNoIHN1c3BlY3RlZCByZWdyZXNzaW9uIG9uIHRoZQphZ2VudCBwYXRjaCBhbmQgdGhlIGtub3duIHdvcmtpbmcgZml4IHVuZGVyIHRoZSBzYW1lIGNvbmRpdGlvbnMuIFJlcGVhdApmYWlsdXJlcyBhbmQgaXNvbGF0ZSBlbnZpcm9ubWVudCBwcm9ibGVtcy4gTWFyayB1bmNlcnRhaW4gY2FzZXMgdW5yZXNvbHZlZC4KCkNvbXBhcmlzb24KQ29tcGFyZSBhZ2FpbnN0IHJ1bm5pbmcgbW9yZSBleGlzdGluZyB0ZXN0cyBhdCBlcXVhbCBjb3N0LiBIYXZlIGVuZ2luZWVycwpyZXZpZXcgZmxhZ2dlZCBhbmQgdW5mbGFnZ2VkIGNhc2VzIGJsaW5kLiBSZXBvcnQgY29uZmlybWVkIHJlZ3Jlc3Npb25zLAptaXNzZWQgYnVncyBpbiB0aGUgcmV2aWV3ZWQgc2FtcGxlLCB2YWxpZCBmaXhlcyByZWplY3RlZCwgdW5yZXNvbHZlZCBjYXNlcwphbmQgY29zdCBwZXIgcGF0Y2guIEEgY2xlYW4gc2FtcGxlIGNhbm5vdCBjZXJ0aWZ5IGV2ZXJ5IHBhdGNoLgoKRGVsaXZlcmFibGVzCkZvciBlYWNoIGNvbmZpcm1lZCByZWdyZXNzaW9uLCBwcm92aWRlIGEgdGVzdCwgbG9ncyBmb3IgYm90aCBmaXhlcyBhbmQKcmVwbGF5IGluc3RydWN0aW9ucy4gUmV2aWV3IGNoYW5nZXMgdG8gdGhlIGV2YWx1YXRvciB3aXRoIHlvdXIgdGVhbSBiZWZvcmUKdXNpbmcgYW55IG5ldyBjaGVjayBhcyBhIHRyYWluaW5nIHJld2FyZC4KClB1YmxpYyBpbnF1aXJ5Cmh0dHBzOi8vZ2l0aHViLmNvbS9QYXZhbmt1bmNoYWxhL2ZhcnRoZXJmb2xkL2lzc3Vlcy9uZXcKQXNrIGZvciBhIHByaXZhdGUgZGlzY3Vzc2lvbi4gRG8gbm90IGluY2x1ZGUgY29kZSwgbG9ncyBvciBwZXJzb25hbCBkZXRhaWxzLgo=" class="line" download="Fartherfold-pilot.txt">Download pilot brief ↓</a></div>
+<details><summary>Copy an inquiry</summary><p id="inquiry-text">I’m interested in a coding-agent patch audit. Can we arrange a private conversation about scope and pricing?</p><button type="button" class="outline" id="copy-inquiry" aria-live="polite">Copy text</button></details></div>
+</div></section>
 <section id="research" class="paper">
-<div class="label">01 &nbsp; / &nbsp; Research</div>
+<div class="label">01 &nbsp; / &nbsp; Research on training decisions</div>
 <div class="spread"><div><h2>Can a machine improve its own <em>method?</em></h2>
-<p>A researcher finds a better training recipe. On the next project the model changes, the data changes, and the old recipe fails. What did the researcher learn that still helps?</p>
-<p>That question guides our work on recursive self-improvement. We study how an AI researcher can change the way it chooses experiments, tests its assumptions and learns from failures.</p>
+<p>A passing test can hide a broken fix. A strong early score can hide a poor final result. Our research asks how a machine could learn when to question the evidence and run a better experiment.</p>
+<p>In a separate study on training decisions, we ask whether lessons from one campaign help the next. That transfer is one step toward recursive self-improvement.</p>
 <a class="line" href="#protocol">Read the study design ↓</a></div>
 <div><research-art></research-art><small>Fig. 02 &nbsp; / &nbsp; Search landscape · conceptual illustration</small></div></div>
 <div class="story">
@@ -155,16 +248,7 @@ main .chapter-head h2{margin:0!important}
 <details><summary>03 &nbsp; Expose the cost of mistakes</summary><p>Report the score gap to the best eligible model, how often the winner was dropped and which tasks regressed. Show cases where no candidate qualified. Missing outcomes stay unknown.</p></details>
 <details><summary>04 &nbsp; Test the researcher itself</summary><p>Across new campaigns, let one researcher revise its strategy while another stays fixed. Include extra retries and a memory reset. Count the cost of revising the strategy. A single better model cannot establish self-improvement.</p></details>
 </div></div></section>
-<section class="block" id="labs"><div class="label">05 &nbsp; / &nbsp; For labs</div><div><h2>Test us on <em>your runs.</em></h2>
-<p>Give us a completed post-training sweep. Keep the final scores hidden. We’ll decide which runs to continue using only the evidence your team had at the time.</p>
-<div id="decision"><small>Illustrative pilot review &nbsp; / &nbsp; Change the checks</small>
-<label><input type="checkbox" checked>Enough runs have known outcomes</label>
-<label><input type="checkbox" checked>All critical quality checks pass</label>
-<label><input type="checkbox" checked>Savings clear the agreed threshold</label>
-<div aria-live="polite"><strong></strong><p></p></div></div><details><summary>What the pilot requires</summary><p>One campaign with comparable runs, intermediate evaluations, compute costs and a record of your selection process. You control access and keep the answer key. We agree on quality thresholds and a fixed budget before the replay.</p></details>
-<details><summary>What your team receives</summary><p>A reproducible comparison with your existing process and a simple early-stopping rule. We report estimated compute use, final quality and every missed winner. Runs without a known outcome stay marked as unknown.</p></details>
-<details><summary>How we verify the result</summary><p>If the replay looks promising, we propose a live comparison on a fresh campaign. Your team keeps control of scheduling and checks a sample of the runs we would stop. Only a live trial can establish realized savings.</p></details>
-<a href="data:text/plain;base64,RkFSVEhFUkZPTEQgICAvICAgUkVTRUFSQ0ggUElMT1QKQ2hvb3Npbmcgd2hpY2ggcG9zdC10cmFpbmluZyBydW5zIHRvIGNvbnRpbnVlCgpEZWNpc2lvbgpDYW4gd2UgcmVhY2ggdGhlIGxhYidzIHF1YWxpdHkgdGFyZ2V0IGF0IGxvd2VyIHRvdGFsIGNvbXB1dGUgY29zdCB3aXRob3V0IGxvc2luZyBpbXBvcnRhbnQgbGF0ZSBpbXByb3ZlbWVudHM/CgpCZWZvcmUgdGhlIHJlcGxheQpDaG9vc2UgYSBjb21wbGV0ZWQgc3dlZXAgd2l0aCBpbnRlcm1lZGlhdGUgc2NvcmVzIGFuZCByZWNvcmRlZCBjb3N0cy4gQWdyZWUgb24gYW4gZWFybHkgZGVjaXNpb24gcG9pbnQsIGJ1ZGdldCwgbWluaW11bSB3b3J0aHdoaWxlIGRpZmZlcmVuY2UgYW5kIGNyaXRpY2FsIHF1YWxpdHkgY2hlY2tzLiBUaGUgbGFiIGtlZXBzIGZpbmFsIHNjb3JlcyBwcml2YXRlLiBObyBjcmVkZW50aWFscywgcmF3IHRyYWluaW5nIGRhdGEgb3IgbW9kZWwgd2VpZ2h0cyBhcmUgbmVlZGVkIGZvciB0aGUgaW5pdGlhbCBzY29wZS4KCkJsaW5kIGNvbXBhcmlzb24KRnJlZXplIGVhY2ggY29udGludWUgb3Igc3RvcCBkZWNpc2lvbiBiZWZvcmUgcmV2ZWFsaW5nIG91dGNvbWVzLiBDb21wYXJlIGFnYWluc3QgdGhlIHRlYW0ncyByZWNvcmRlZCBwcm9jZXNzIGFuZCBhIHNpbXBsZSBlYXJseS1zY29yZSByYW5raW5nIGF0IGVxdWFsIGJ1ZGdldC4gSW5jbHVkZSBzY3JlZW5pbmcgYW5kIGV2YWx1YXRpb24gY29zdHMuIEZsYWcgaW5jb21wbGV0ZSBvdXRjb21lcyBhcyB1bmtub3duLgoKRGVsaXZlcmFibGUKUmVwcm9kdWNpYmxlIGNvbXBhcmlzb24sIGVzdGltYXRlZCBjb3N0IHZlcnN1cyBmaW5hbCBxdWFsaXR5LCBhbGwgbWlzc2VkIHdpbm5lcnMgYW5kIGEgcmVjb21tZW5kYXRpb24gdG8gcHJvY2VlZCBvciBob2xkLiBBIGhpc3RvcmljYWwgcmVwbGF5IGNhbm5vdCBwcm92ZSBhY3R1YWwgc2F2aW5ncy4KCk5leHQgZGVjaXNpb24KSWYgd2FycmFudGVkLCBydW4gYWxvbmdzaWRlIGEgZnJlc2ggY2FtcGFpZ24sIHdpdGggbGFiLWNvbnRyb2xsZWQgZXhlY3V0aW9uIGFuZCBpbmRlcGVuZGVudCBjaGVja3Mgb2YgcmVqZWN0ZWQgY2FuZGlkYXRlcy4gQWdyZWUgdGhlIGZpeGVkIGZlZSwgYWNjZXNzLCB0aW1lbGluZSBhbmQgcmV2aWV3IGRhdGUgYmVmb3JlIHN0YXJ0aW5nLgo=" class="button" download="Fartherfold-pilot.txt">Download pilot brief <span>↓</span></a></div></section></main>
+</main>
 <footer><a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWVmMmZhIiBzdHJva2Utd2lkdGg9IjIuNiI+PHBhdGggZD0iTTIgMTMgMjMgM2wxNCA2LTIxIDEwek0yIDIxbDE0IDYgMjEtMTBNMiAyOWwxNCA2IDEyLTYiLz48L2c+PC9zdmc+Cg==" alt="">Fartherfold</a><a href="#top">Back to top ↑</a></footer>
 <script>(() => {
   const canvas = document.getElementById('hero-art');
@@ -708,13 +792,16 @@ show(0)
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()},{threshold:.35}).observe(root)
 addEventListener('motionchange',()=>queueMicrotask(sync))
 document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync)
-const pick=document.querySelector('#decision')
-function verdict(){
- const [known,quality,cost]=Array.from(pick.querySelectorAll('input'),c=>c.checked)
- const [name,reason]=!quality?['Stop','A critical quality check failed. Keep the existing policy.']:!known?['Hold','Finish a sample of stopped runs before drawing a conclusion.']:!cost?['Stop','The improvement falls short once screening and review are included.']:['Advance','Compare the two policies on a fresh campaign. Your team keeps control of every run.']
- pick.querySelector('strong').textContent=name
- pick.querySelector('p').textContent=reason
+const copyButton = document.querySelector('#copy-inquiry')
+copyButton.onclick = async () => {
+ const text = document.querySelector('#inquiry-text')
+ try {
+   await navigator.clipboard.writeText(text.textContent)
+   copyButton.textContent = 'Copied'
+ } catch {
+   window.getSelection().selectAllChildren(text)
+   copyButton.textContent = 'Text selected · copy manually'
+ }
 }
-pick.onchange=verdict;verdict()
 })()
 </script></body></html>
